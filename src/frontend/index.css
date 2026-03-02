@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fraunces Display Font ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Plus Jakarta Sans Body Font ───────────────────────────────────────────── */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Geist Mono ─────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* ── Blues & Greens Calm Palette ── */
+    --background: 0.978 0.006 240;
+    --foreground: 0.18 0.025 260;
+    --card: 0.995 0.003 240;
+    --card-foreground: 0.18 0.025 260;
+    --popover: 0.995 0.003 240;
+    --popover-foreground: 0.18 0.025 260;
+
+    /* Primary: Deep teal-blue */
+    --primary: 0.42 0.12 230;
+    --primary-foreground: 0.98 0.004 240;
+
+    /* Secondary: Soft sage green */
+    --secondary: 0.92 0.04 168;
+    --secondary-foreground: 0.28 0.06 170;
+
+    --muted: 0.945 0.012 230;
+    --muted-foreground: 0.52 0.03 250;
+
+    /* Accent: Vibrant teal */
+    --accent: 0.88 0.06 195;
+    --accent-foreground: 0.25 0.07 200;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.89 0.018 235;
+    --input: 0.89 0.018 235;
+    --ring: 0.42 0.12 230;
+
+    /* Charts (subject colors) */
+    --chart-1: 0.52 0.14 231;
+    --chart-2: 0.55 0.13 168;
+    --chart-3: 0.68 0.15 65;
+    --chart-4: 0.55 0.14 292;
+    --chart-5: 0.5 0.16 231;
+
+    /* Sidebar */
+    --sidebar: 0.24 0.04 240;
+    --sidebar-foreground: 0.92 0.015 240;
+    --sidebar-primary: 0.72 0.1 190;
+    --sidebar-primary-foreground: 0.18 0.03 240;
+    --sidebar-accent: 0.32 0.055 240;
+    --sidebar-accent-foreground: 0.95 0.01 240;
+    --sidebar-border: 0.34 0.055 240;
+    --sidebar-ring: 0.62 0.1 200;
+
+    /* Success */
+    --success: 0.55 0.15 152;
+    --success-foreground: 0.985 0 0;
+
+    /* Subject colors */
+    --subject-math: 0.52 0.14 231;
+    --subject-science: 0.5 0.14 168;
+    --subject-history: 0.62 0.13 65;
+    --subject-languages: 0.52 0.16 292;
+    --subject-programming: 0.45 0.13 250;
+  }
+
+  .dark {
+    --background: 0.135 0.022 245;
+    --foreground: 0.93 0.01 240;
+    --card: 0.175 0.028 245;
+    --card-foreground: 0.93 0.01 240;
+    --popover: 0.2 0.03 245;
+    --popover-foreground: 0.93 0.01 240;
+
+    --primary: 0.65 0.12 195;
+    --primary-foreground: 0.14 0.03 245;
+
+    --secondary: 0.24 0.04 248;
+    --secondary-foreground: 0.88 0.015 240;
+
+    --muted: 0.22 0.035 248;
+    --muted-foreground: 0.62 0.04 250;
+
+    --accent: 0.3 0.06 210;
+    --accent-foreground: 0.88 0.02 240;
+
+    --destructive: 0.65 0.22 22.2;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.28 0.04 248;
+    --input: 0.28 0.04 248;
+    --ring: 0.65 0.12 195;
+
+    --chart-1: 0.62 0.14 195;
+    --chart-2: 0.6 0.13 165;
+    --chart-3: 0.7 0.14 65;
+    --chart-4: 0.6 0.15 292;
+    --chart-5: 0.58 0.16 231;
+
+    --sidebar: 0.115 0.02 245;
+    --sidebar-foreground: 0.88 0.012 240;
+    --sidebar-primary: 0.62 0.12 195;
+    --sidebar-primary-foreground: 0.1 0.02 245;
+    --sidebar-accent: 0.2 0.035 248;
+    --sidebar-accent-foreground: 0.88 0.012 240;
+    --sidebar-border: 0.22 0.035 248;
+    --sidebar-ring: 0.55 0.1 200;
+
+    --success: 0.6 0.14 152;
+    --success-foreground: 0.1 0.02 160;
+
+    --subject-math: 0.62 0.14 231;
+    --subject-science: 0.6 0.14 168;
+    --subject-history: 0.7 0.13 65;
+    --subject-languages: 0.62 0.16 292;
+    --subject-programming: 0.58 0.13 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: "Fraunces", serif;
+    font-optical-sizing: auto;
+  }
+
+  code, pre, .font-mono {
+    font-family: "Geist Mono", monospace;
+  }
+}
+
+@layer utilities {
+  .sidebar-transition {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .lesson-content p {
+    @apply mb-4 leading-relaxed;
+    color: oklch(var(--foreground) / 0.9);
+  }
+  
+  .lesson-content h2 {
+    @apply text-xl font-semibold mt-6 mb-3;
+    font-family: "Fraunces", serif;
+  }
+  
+  .lesson-content ul {
+    @apply list-disc pl-5 mb-4 space-y-1;
+  }
+
+  .progress-bar-fill {
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px -4px oklch(var(--primary) / 0.15);
+  }
+}
